@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 微涟 M3 · 昔涟粉 -->
+    <color name="weilian_primary">#E8A0BF</color>
+    <color name="weilian_on_primary">#3D1226</color>
+    <color name="weilian_primary_container">#FFD9E7</color>
+    <color name="weilian_on_primary_container">#3D1226</color>
+
+    <color name="weilian_secondary">#C4788F</color>
+    <color name="weilian_on_secondary">#FFFFFF</color>
+    <color name="weilian_secondary_container">#FFE3EC</color>
+    <color name="weilian_on_secondary_container">#3D1226</color>
+
+    <color name="weilian_tertiary">#B892C8</color>
+    <color name="weilian_on_tertiary">#2E1638</color>
+    <color name="weilian_tertiary_container">#F2DFF8</color>
+    <color name="weilian_on_tertiary_container">#2E1638</color>
+
+    <color name="weilian_background">#FFF8FA</color>
+    <color name="weilian_on_background">#241A1E</color>
+    <color name="weilian_surface">#FFF8FA</color>
+    <color name="weilian_on_surface">#241A1E</color>
+    <color name="weilian_surface_variant">#F0DEE4</color>
+    <color name="weilian_on_surface_variant">#524349</color>
+    <color name="weilian_surface_container">#FCEEF3</color>
+    <color name="weilian_surface_container_high">#F6E4EA</color>
+
+    <color name="weilian_outline">#8C737B</color>
+    <color name="weilian_outline_variant">#E4CDD5</color>
+
+    <color name="weilian_error">#BA1A1A</color>
+    <color name="weilian_on_error">#FFFFFF</color>
+    <color name="weilian_error_container">#FFDAD6</color>
+    <color name="weilian_success">#4C8C6A</color>
+    <color name="weilian_warning">#C77B32</color>
+
+    <color name="weilian_ripple">#33E8A0BF</color>
+    <color name="weilian_glow">#4DE8A0BF</color>
+</resources>

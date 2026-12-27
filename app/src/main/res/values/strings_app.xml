@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeepSeekxCyrene定制版</string>
+    <string name="app_name_cn">微涟 Cyrene</string>
+    <string name="file_provider_authority">com.deepseek.cyrene.fileprovider</string>
+
+    <string name="author_name">ManYi（LuLu）</string>
+    <string name="author_email">womanyi2023@outlook.com</string>
+    <string name="author_line">开发者：ManYi（LuLu）· womanyi2023@outlook.com</string>
+
+    <string name="weilian_settings_desc">设置</string>
+</resources>

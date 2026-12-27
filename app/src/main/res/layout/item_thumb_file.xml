@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="right|top"
+    android:orientation="horizontal"
+    android:background="@drawable/bg_thumb"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:layout_marginEnd="6dp"
+>
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:src="@drawable/ic_file_generic"
+        android:contentDescription="@string/file"
+        tint="@color/text_secondary"
+    >
+    </ImageView>
+    <TextView
+        android:textSize="11sp"
+        android:textColor="@color/text_secondary"
+        android:ellipsize="end"
+        android:id="@+id/name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="120dp"
+        android:singleLine="true"
+        android:layout_marginStart="5dp"
+    >
+    </TextView>
+</LinearLayout>

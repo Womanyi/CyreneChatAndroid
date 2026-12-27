@@ -1,0 +1,68 @@
+DeepSeekxCyrene 定制版 · 微涟 8.6
+
+作者：ManYi（LuLu）
+联系：womanyi2023@outlook.com
+
+【安装】
+1. 直接安装 DeepSeekxCyrene-8.6-weilian.apk（覆盖安装即可，数据不丢）
+2. 首次启动需同意《用户协议》与《免责声明》
+
+【本版重点：模型名换成看得懂的写法】
+
+以前列表里直接摆上游 id：sn-sensenova-6-8-flash、deepseek-v4-1-flash ——
+既难读也难记，更分不清 flash 和 flash-lite 差在哪。
+
+现在统一美化：
+  sn-sensenova-6-8-flash     → SenseNova 6.8 Flash
+  sn-deepseek-v4-1-flash     → DeepSeek V4.1 Flash
+  mimo-v2.6-pro              → MiMo V2.6 Pro
+  DeepSeek-V4-Flash-Official → DeepSeek V4 Flash Official
+
+规则：去掉厂商命名空间前缀（sn-、anthropic/），版本号里的连字符换成点
+（6-8 → 6.8），品牌词保持正确大小写，其余按词首字母大写。
+原始 id 仍显示在第二行，方便对照。
+
+个别规则救不了的（Qoder 的 qmodel_38max 这类内部代号），
+由渠道显式给出真实展示名（Qwen3.8-Max）。
+
+【模型列表加倍率与档位】
+
+照着 OFM 的样子，在每个模型下面加两枚徽章：
+  · 倍率：x0.78 / x1 / 免费 —— 免费项用主题色高亮
+  · 档位：3 档 / 5 档 —— 表示可选思考强度数量
+
+数据逐条对照 OFM 的实测快照，不是估的：
+  Raccoon：GLM-5-3 x0.75、Kimi-K3 x1、GLM-5-3-Flash x0.1、
+           DeepSeek-V4.1-Flash x0.25、两个 SenseNova 免费
+  Qoder：auto x0.5、ultimate x2、smodel x8、cmodel x4、
+         qfmodel 免费、qmodel x0.04 …
+
+注意这是渠道自己的积分单位，不是人民币：
+  0 = 免费、1 = 基准、0.78 = 78 折。
+上游没给倍率时显示 x?（未知），而不是假装是 1 ——
+猜一个倍率等于给用户假信息。
+
+【聊天页底部的模型名也一起改了】
+原来底部工具条读的是原始 id，和列表里的显示名不一致。
+现在两处统一走 ModelNaming.resolve()：
+  用户别名 → 渠道给的友好名 → 按规则美化。
+
+【实测记录（MuMu · Android 12）】
+· 聊天页底部：sn-sensenova-6-8-flash → SenseNova-6.8-Flash
+· 模型选择页：SenseNova 6.8 Flash / DeepSeek V4 Pro / MiMo V2.6 Pro
+  全部正常，原始 id 保留在第二行
+· 顺带确认：商汤账号对话正常（330 tokens，36.2 tok/s）
+
+【当前渠道状态】
+已确认可用：MiniMax / Qoder / Qoder 中国版 / TRAE / ZCode / 商汤
+本版新增：SenseNova 系列显示名与免费标识
+待验证：Loomy（需先删旧账号再重扫）、Cline（需要具体报错）
+
+【说明】
+· 本安装包为自包含安装包，卸载即清理干净
+· 绿色版为 .7z 压缩包，解压后可直接取出 apk 安装
+
+【版权与来源】
+· 模型倍率数据取自 dsh-our-free-model 的实测快照（MIT）
+· Qoder 加密组件来自 Jet（iJetLi）发布的 MIT 渠道实现
+· 各家商标归其所有者

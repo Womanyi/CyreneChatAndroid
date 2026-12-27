@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    昔涟 · 花与涟漪
+    矢量插画：涟漪外环 + 绽放花瓣 + 中心光点
+    作者：ManYi（LuLu） · womanyi2023@outlook.com
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- 背景柔光 -->
+    <path android:pathData="M120,20 A100,100 0 1,0 120,220 A100,100 0 1,0 120,20 Z">
+        <aapt:attr xmlns:aapt="http://schemas.android.com/aapt" name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="120"
+                android:centerY="110"
+                android:gradientRadius="120">
+                <item android:color="#33FFD9E7" android:offset="0" />
+                <item android:color="#00FFD9E7" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 涟漪 1 -->
+    <path
+        android:strokeColor="#4DE8A0BF"
+        android:strokeWidth="1.5"
+        android:fillColor="#00000000"
+        android:pathData="M120,30 A90,90 0 1,0 120,210 A90,90 0 1,0 120,30 Z" />
+
+    <!-- 涟漪 2 -->
+    <path
+        android:strokeColor="#66E8A0BF"
+        android:strokeWidth="1.2"
+        android:fillColor="#00000000"
+        android:pathData="M120,48 A72,72 0 1,0 120,192 A72,72 0 1,0 120,48 Z" />
+
+    <!-- 涟漪 3 -->
+    <path
+        android:strokeColor="#80E8A0BF"
+        android:strokeWidth="1"
+        android:fillColor="#00000000"
+        android:pathData="M120,66 A54,54 0 1,0 120,174 A54,54 0 1,0 120,66 Z" />
+
+    <!-- 花瓣：上 -->
+    <path
+        android:fillColor="#B3F5C6DC"
+        android:pathData="M120,58 C132,82 132,96 120,108 C108,96 108,82 120,58 Z" />
+
+    <!-- 花瓣：下 -->
+    <path
+        android:fillColor="#B3F5C6DC"
+        android:pathData="M120,182 C108,158 108,144 120,132 C132,144 132,158 120,182 Z" />
+
+    <!-- 花瓣：左 -->
+    <path
+        android:fillColor="#99FBDCEA"
+        android:pathData="M58,120 C82,108 96,108 108,120 C96,132 82,132 58,120 Z" />
+
+    <!-- 花瓣：右 -->
+    <path
+        android:fillColor="#99FBDCEA"
+        android:pathData="M182,120 C158,132 144,132 132,120 C144,108 158,108 182,120 Z" />
+
+    <!-- 花心 -->
+    <path
+        android:fillColor="#E6B95B84"
+        android:pathData="M120,102 A18,18 0 1,0 120,138 A18,18 0 1,0 120,102 Z" />
+
+    <!-- 中心高光 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M120,110 A10,10 0 1,0 120,130 A10,10 0 1,0 120,110 Z" />
+
+    <!-- 光点 -->
+    <path android:fillColor="#CCFFFFFF" android:pathData="M60,60 m-2,0 a2,2 0 1,1 4,0 a2,2 0 1,1 -4,0" />
+    <path android:fillColor="#99FFFFFF" android:pathData="M182,74 m-1.5,0 a1.5,1.5 0 1,1 3,0 a1.5,1.5 0 1,1 -3,0" />
+    <path android:fillColor="#80FFFFFF" android:pathData="M74,170 m-1.5,0 a1.5,1.5 0 1,1 3,0 a1.5,1.5 0 1,1 -3,0" />
+    <path android:fillColor="#CCFFFFFF" android:pathData="M168,168 m-2,0 a2,2 0 1,1 4,0 a2,2 0 1,1 -4,0" />
+</vector>

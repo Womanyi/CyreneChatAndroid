@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.Weilian" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/weilian_primary</item>
+        <item name="colorOnPrimary">@color/weilian_on_primary</item>
+        <item name="colorPrimaryContainer">@color/weilian_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/weilian_on_primary_container</item>
+
+        <item name="colorSecondary">@color/weilian_secondary</item>
+        <item name="colorOnSecondary">@color/weilian_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/weilian_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/weilian_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/weilian_tertiary</item>
+        <item name="colorOnTertiary">@color/weilian_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/weilian_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/weilian_on_tertiary_container</item>
+
+        <item name="android:colorBackground">@color/weilian_background</item>
+        <item name="colorOnBackground">@color/weilian_on_background</item>
+        <item name="colorSurface">@color/weilian_surface</item>
+        <item name="colorOnSurface">@color/weilian_on_surface</item>
+        <item name="colorSurfaceVariant">@color/weilian_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/weilian_on_surface_variant</item>
+
+        <item name="colorOutline">@color/weilian_outline</item>
+        <item name="colorOutlineVariant">@color/weilian_outline_variant</item>
+
+        <item name="colorError">@color/weilian_error</item>
+        <item name="colorOnError">@color/weilian_on_error</item>
+        <item name="colorErrorContainer">@color/weilian_error_container</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <item name="android:textColorPrimary">@color/weilian_on_surface</item>
+        <item name="android:textColorSecondary">@color/weilian_on_surface_variant</item>
+        <item name="android:textColorHint">@color/weilian_on_surface_variant</item>
+
+        <item name="colorControlHighlight">@color/weilian_ripple</item>
+    </style>
+
+    <style name="Theme.Weilian.Launcher" parent="Theme.Weilian">
+        <item name="android:windowBackground">@color/weilian_background</item>
+    </style>
+
+    <style name="Theme.Weilian.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/weilian_primary</item>
+        <item name="colorSurface">@color/weilian_surface</item>
+        <item name="colorOnSurface">@color/weilian_on_surface</item>
+    </style>
+
+    <style name="Theme.Weilian.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Weilian.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Weilian.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearance">@style/ShapeAppearance.Weilian.Large</item>
+        <item name="backgroundTint">@color/weilian_surface_container</item>
+    </style>
+
+    <style name="ShapeAppearance.Weilian.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Weilian.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Weilian.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Weilian.Full" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">999dp</item>
+    </style>
+
+    <style name="Widget.Weilian.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Weilian.Full</item>
+    </style>
+
+    <style name="Widget.Weilian.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Weilian.Full</item>
+    </style>
+
+    <style name="Widget.Weilian.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Widget.Weilian.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/weilian_outline_variant</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardBackgroundColor">@color/weilian_surface</item>
+    </style>
+
+    <style name="Widget.Weilian.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">16dp</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

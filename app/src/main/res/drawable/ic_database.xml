@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    微涟 M3 · 用量图标
+    三层圆柱（数据库/额度意象），表示「本轮消耗额度」
+    作者：ManYi（LuLu） · womanyi2023@outlook.com
+
+    描边风格，与操作行其它图标（复制、分享、重新生成）一致：
+    实心图标在这一排会显得过重，描边更轻、更像「次级操作」。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 顶层椭圆 -->
+    <path
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5,6.2a7,2.6 0 1,0 14,0a7,2.6 0 1,0 -14,0z" />
+
+    <!-- 中层弧线 -->
+    <path
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5,6.2v5.6c0,1.44 3.13,2.6 7,2.6s7,-1.16 7,-2.6V6.2" />
+
+    <!-- 底层弧线 -->
+    <path
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5,11.8v5.6c0,1.44 3.13,2.6 7,2.6s7,-1.16 7,-2.6v-5.6" />
+</vector>

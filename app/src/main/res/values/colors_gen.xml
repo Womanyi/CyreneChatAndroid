@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface">#fff4f5f8</color>
+    <color name="text_primary">#ff1b1d22</color>
+    <color name="bubble_user">#ff4d6bfe</color>
+    <color name="bubble_ai">#fff4f5f8</color>
+    <color name="bg_elevated">#ffffffff</color>
+    <color name="text_hint">#ff767e8c</color>
+    <color name="text_secondary">#ff5f6573</color>
+    <color name="divider">#ffe6e8ee</color>
+    <color name="reason_bg">#fff7f8fb</color>
+    <color name="bubble_user_text">#ffffffff</color>
+    <color name="brand_soft">#ffe8ecff</color>
+    <color name="bubble_ai_text">#ff1b1d22</color>
+    <color name="danger">#ffd9434e</color>
+    <color name="code_bg">#fff1f2f5</color>
+    <color name="code_fg">#ff24506e</color>
+    <color name="warn">#ffe8a33d</color>
+    <color name="reason_text">#ff6b7280</color>
+    <color name="brand">#ff4d6bfe</color>
+    <color name="bg">#ffffffff</color>
+    <color name="brand_dark">#ff3a55e0</color>
+</resources>

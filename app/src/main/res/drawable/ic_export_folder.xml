@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    微涟 M3 · 导出图标
+    文件夹轮廓 + 里面一只向上的箭头（表示「导出到目录」）
+    作者：ManYi（LuLu） · womanyi2023@outlook.com
+
+    为什么改成实心填充：
+    这个图标原本用 strokeWidth=1.8 的描边画，而顶栏其它三个图标
+    （搜索 / 文件夹 / 设置）都是实心 path。在有壁纸的页面上，
+    1.8dp 的细描边压不住杂色背景，看起来比旁边几个明显发虚、
+    像没画完 —— 这就是用户截图里「按钮显示异常」的那一个。
+    现在与同排保持一致：实心轮廓 + 中间挖空箭头。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 文件夹主体：实心，箭头位置挖空（evenOdd） -->
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M10.2,4.6H4.4C3.35,4.6 2.5,5.45 2.5,6.5v11c0,1.05 0.85,1.9 1.9,1.9h15.2c1.05,0 1.9,-0.85 1.9,-1.9V9.5c0,-1.05 -0.85,-1.9 -1.9,-1.9h-7.3L10.2,4.6zM12,8.4l3.2,3.4h-2.1v3.6h-2.2v-3.6H8.8L12,8.4z" />
+</vector>

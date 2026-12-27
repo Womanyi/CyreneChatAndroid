@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 网络 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- 反馈 -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- 语音 -->
+
+    <!-- 通知 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- 文件读取（Android 12 及以下） -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!--
+        导出写公共 Download/Cyrene 用。
+
+        Android 10 起分区存储生效，直接按路径写 Download 需要这条；
+        Android 11+ 上 Download 目录对 App 仍然可写（属于「共享媒体/下载」豁免），
+        所以不需要 MANAGE_EXTERNAL_STORAGE 那种重量级权限。
+    -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!--
+        「完全权限」工具模式用（12.3）。
+
+        这一条允许读写**整个共享存储**，不只是 Download。模型在完全权限下
+        可以碰工作区以外的文件，靠的就是它。
+
+        注意：这是敏感权限，应用商店会拒。本项目是自用工具，
+        且默认模式是「仅读取」/「工作区修改」，只有用户主动切到「完全权限」
+        并二次确认后才会真正用到它。
+    -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:requestLegacyExternalStorage="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Weilian"
+        android:usesCleartextTraffic="true">
+
+        <!-- 启动 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Weilian.Launcher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 会话列表（首页） -->
+        <activity
+            android:name=".ui.chat.ConversationListActivity"
+            android:exported="false" />
+
+        <!-- 聊天页 -->
+        <activity
+            android:name=".ui.chat.ChatActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 工作区文件浏览（12.1）-->
+        <activity
+            android:name=".ui.chat.WorkspaceActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+
+        <!-- 联网搜索来源阅读（内置 WebView） -->
+        <activity            android:name=".ui.chat.SourceViewerActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode" />
+
+        <!-- 设置 -->
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- API 配置 -->
+        <activity
+            android:name=".ui.settings.ApiSettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+
+
+        <!-- 模型参数 -->
+        <activity
+            android:name=".ui.settings.ModelParamsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 数据与迁移 -->
+        <activity
+            android:name=".ui.settings.DataActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- 显示设置 -->
+        <activity
+            android:name=".ui.settings.DisplayActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <!-- 外观设置 -->
+        <activity
+            android:name=".ui.settings.AppearanceActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 系统提示词 -->
+        <activity
+            android:name=".ui.settings.PromptActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- API 组合 -->
+        <activity
+            android:name=".ui.settings.ComboActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 第三方模型账号接入 -->
+        <activity
+            android:name=".ui.settings.ChannelActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 用量统计 -->
+        <activity
+            android:name=".ui.settings.UsageActivity"
+            android:exported="false" />
+
+        <!-- 本地网关（OpenAI 兼容） -->
+        <activity
+            android:name=".ui.settings.GatewayActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 权限中心（14.1） -->
+        <activity
+            android:name=".ui.settings.PermissionCenterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 信息页面 -->
+        <!-- 关于 / 帮助 / 更新日志 / 引导 / 用户协议
+             windowSoftInputMode=adjustResize：设置页与关于页里有输入框，
+             键盘弹出时不能把内容挡住（200% 缩放下尤其明显） -->
+        <activity android:name=".ui.info.AboutActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.info.HelpActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.info.ChangelogActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.info.TutorialActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.info.AgreementActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- 文件分享 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="@string/file_provider_authority"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>

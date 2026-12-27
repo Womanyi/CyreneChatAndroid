@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="btn_checkbox_checked_mtrl_animation_interpolator_0" type="interpolator">
+        <accelerateDecelerateInterpolator />
+    </item>
+    <item name="btn_checkbox_checked_mtrl_animation_interpolator_1" type="interpolator">
+        <decelerateInterpolator />
+    </item>
+    <item name="btn_checkbox_unchecked_mtrl_animation_interpolator_0" type="interpolator">
+        <accelerateDecelerateInterpolator />
+    </item>
+    <item name="btn_checkbox_unchecked_mtrl_animation_interpolator_1" type="interpolator">
+        <decelerateInterpolator />
+    </item>
+</resources>
