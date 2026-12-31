@@ -28,6 +28,42 @@ class ChangelogActivity : ScaledActivity() {
     )
 
     private val entries = listOf(
+        Entry("14.8", "2026-12-31", listOf(
+            "更新：TRAE 调用方式对齐 OFM 3.2.13（模型调用与身份指纹全面升级）" to listOf(
+                "**身份升级**：客户端伪装从旧版 Trae/0.1.52（macOS/Apple）换成 OFM 3.2.13 的官方形态：",
+                "`User-Agent: TraeClient/TTNet`、`X-App-Version / X-Ide-Version: 3.4.38`、",
+                "版本码 `20261124`、Windows/Intel 档案（X-Device-Type: windows、X-OS-Version: Windows 11、",
+                "X-Device-Cpu: Intel、X-Device-Brand: Default string）。",
+                "",
+                "**新增请求头**（OFM traeSOLOHeaders）：Package-Type=stable_cn、App-Version、",
+                "X-Bridge-Transport=aha、X-Harness=1、X-Agent-Host-Type=0、X-Lgw-Req-Sdk-Type=3、",
+                "X-Lscbd-Aid=787976、X-Lscbd-Platform=windows、Referer=https://www.trae.cn/、",
+                "Sec-Fetch-Dest/Mode/Site，以及链路追踪头 X-Tt-Trace-Id、Traceparent、",
+                "X-Custom-Trace-Id、X-Flow-Traceparent、X-Helios、X-Medusa、X-Neptune；",
+                "X-Request-ID 改为 `req_<uuid>` 格式；不再发送 X-Cloudide-Token / X-Uid / X-Device-Brand: Apple。",
+                "",
+                "**路由规则更新**（OFM traeUsesRawChat）：raw chat 端点 `/api/ide/v2/llm_raw_chat`",
+                "只用于 `solo_*` 通道及 {chat_v3, builder_v3, git_ai, code_reviewer, multimodal, system_diagnosis}；",
+                "其它通道（如 builder / code_review_summary）回到 SOLO 端点 `/api/agent/v3/llm_utils_chat`。",
+                "raw chat 客户端版本同步升到 3.4.38 / 20261124。",
+                "",
+                "**模型目录更新**（用 3.2.13 的新目录主机 api5-normal.mchost.guru + 新请求头/请求体实测 2026-12-31，36 个模型）：",
+                "· 新增 Kuka-T（上游显示名 Coze-2.2-Turbo，solo_agent，视觉，light/high/extra_high 3 档）",
+                "· 移除 Doubao-Seed-2.1-Pro、doubao-2.0-mini、deepseek-V3.1、code-review-judge、",
+                "  glm-4.7、multimodal_image_kimi-k2.5（新目录不再返回这些专用通道模型）",
+                "· doubao-seed-2.2-turbo、deepseek-v4.1-flash-1214、kimi-k3.2-flash、glm-5.4 等迁到 solo_agent；",
+                "  mimo-v2.6-flash/pro、minimax-m3 走 solo_agent_remote",
+                "· 上下文按新目录更新（dev 路由封顶 200K，Doubao-Seed-2.0-Code 184K），输出上限仅 Doubao-Seed-2.0-Code 16000 其余 32000",
+                "· 上游 4011 提示文案改为「限流或身份校验拒绝」，与 OFM 3.2.13 口径一致",
+            ),
+            "核对：其它 OFM 渠道在 3.2.13 中无变化" to listOf(
+                "· MiniMax / MiniMax 国际版：接口、模型目录、adaptive 思考协议均与 14.7 对齐结果一致",
+                "· Qoder / Qoder CN / Loomy / Raccoon / ZCode / Gemini / Cline / LobsterAI / OfficeAce 主机与协议未变",
+            ),
+            "版本号" to listOf(
+                "· 14.7.2 → 14.8（versionCode 123 → 124）",
+            ),
+        )),
         Entry("14.7.2", "2026-12-24", listOf(
             "修复：TRAE 403 `{\"code\":4011,\"message\":\"access_rejected [U002]\"}` —— 切换到 OFM 3.2.6 的 raw chat 端点" to listOf(
                 "**真正根因**：OFM 3.2.6 的 `routeFor` 在 dev 路由下也会带 `rawModel = rawModelName`（远端",

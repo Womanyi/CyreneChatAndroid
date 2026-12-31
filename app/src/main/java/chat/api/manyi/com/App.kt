@@ -22,7 +22,7 @@ class App : Application() {
     companion object {
         const val AUTHOR = "ManYi（LuLu）"
         const val EMAIL = "womanyi2023@outlook.com"
-        const val VERSION_NAME = "14.7.2"
+        const val VERSION_NAME = "14.8"
 
         lateinit var instance: App
             private set

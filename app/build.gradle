@@ -17,8 +17,8 @@ android {
         applicationId "com.deepseek.cyrene"
         minSdk 26
         targetSdk 34
-        versionCode 123
-        versionName "14.7.2"
+        versionCode 124
+        versionName "14.8"
 
         // 解除 DEX 方法数限制
         multiDexEnabled true

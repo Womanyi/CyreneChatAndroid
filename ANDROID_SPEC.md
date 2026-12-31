@@ -2,7 +2,7 @@
 
 > **本文档的目标**：只凭这一份文件，能完整复刻出功能、外观、动效一致的安卓应用。
 >
-> 版本基线 `14.7.2`（versionCode 123）
+> 版本基线 `14.8`（versionCode 124）
 > 包名 `com.deepseek.cyrene` · namespace `chat.api.manyi.com`
 > 规模 143 个 Kotlin 文件 / 约 56,000 行
 > 作者 ManYi（LuLu） · womanyi2023@outlook.com

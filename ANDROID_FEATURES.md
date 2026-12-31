@@ -1,8 +1,8 @@
 # Chat With Cyrene · 手机版功能与设计说明
 
-> 版本 `14.7.2`（versionCode 123）
+> 版本 `14.8`（versionCode 124）
 > 包名 `com.deepseek.cyrene` · namespace `chat.api.manyi.com`
-> 规模 **143 个 Kotlin 文件 / 56,488 行**
+> 规模 **143 个 Kotlin 文件 / 56,541 行**
 > 系统要求 Android 8.0+（`minSdk 26`）· targetSdk 34
 
 本文只描述**手机端（Android）**。

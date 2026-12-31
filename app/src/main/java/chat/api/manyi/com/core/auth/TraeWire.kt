@@ -60,15 +60,27 @@ object TraeWire {
     /** 默认通道：solo_work_lite 是这几个里最稳的通用通道 */
     private const val DEFAULT_CHANNEL = "solo_work_lite"
 
-    /** 与 OFM 的 trae-product 逐项一致 */
+    /** 【14.8 对齐 OFM 3.2.13】客户端身份：TraeClient/TTNet + 3.4.38（20261124）+ Windows/Intel 档案 */
     private const val APP_ID = "6eefa01c-1036-4c7e-9ca5-d891f63bfcd8"
-    private const val IDE_VERSION = "0.1.52"
-    private const val IDE_VERSION_CODE = "20260811"
-    private const val OS_VERSION = "macOS 15.7.4"
-    private const val USER_AGENT = "Trae/0.1.52"
+    private const val IDE_VERSION = "3.4.38"
+    private const val IDE_VERSION_CODE = "20261124"
+    private const val OS_VERSION = "Windows 11"
+    private const val DEVICE_CPU = "Intel"
+    private const val DEVICE_BRAND = "Default string"
+    private const val DEVICE_TYPE = "windows"
+    private const val USER_AGENT = "TraeClient/TTNet"
     /** raw chat 的客户端版本（OFM traeRawChatHeaders：TRAE_RAW_IDE_VERSION / CODE） */
-    private const val RAW_IDE_VERSION = "3.4.28"
-    private const val RAW_IDE_VERSION_CODE = "20261130"
+    private const val RAW_IDE_VERSION = "3.4.38"
+    private const val RAW_IDE_VERSION_CODE = "20261124"
+    /** OFM trae-product：Package-Type / LSCBD 指纹 / Referer */
+    private const val PACKAGE_TYPE = "stable_cn"
+    private const val LSCBD_AID = "787976"
+    private const val LSCBD_PLATFORM = "windows"
+    private const val CHAT_REFERER = "https://www.trae.cn/"
+    /** OFM traeUsesRawChat：除 solo_* 外允许走 raw chat 的通道 */
+    private val RAW_IDE_EXTRA_FUNCTIONS = setOf(
+        "chat_v3", "builder_v3", "git_ai", "code_reviewer", "multimodal", "system_diagnosis",
+    )
 
     private const val CONNECT_TIMEOUT = 30_000
     private const val READ_TIMEOUT = 300_000
@@ -130,11 +142,18 @@ object TraeWire {
             Channels.byId("trae")?.modelEffortLists?.get(model)
         }.getOrNull().orEmpty()
 
-    /** 【14.7.2】该模型走 raw chat 时用的 `model_name`（`*__dev`）；null 表示走旧 SOLO 端点 */
-    private fun rawModelFor(model: String): String? =
-        runCatching {
+    /**
+     * 【14.8 对齐 OFM 3.2.13】该模型是否走 raw chat：
+     * `useRawChat = rawModelName 有值 && traeUsesRawChat(channel)`，
+     * 其中 traeUsesRawChat = channel.startsWith("solo_") || channel in {chat_v3, builder_v3, git_ai, code_reviewer, multimodal, system_diagnosis}。
+     * 其它通道（如非 solo 的 builder/code_review_summary 等）仍走 SOLO 端点。
+     */
+    private fun rawModelFor(model: String, channel: String): String? {
+        if (!channel.startsWith("solo_") && channel !in RAW_IDE_EXTRA_FUNCTIONS) return null
+        return runCatching {
             Channels.byId("trae")?.modelRawNames?.get(model)
         }.getOrNull()?.takeIf { it.isNotBlank() }
+    }
 
     // ================= 设备指纹派生 =================
     //
@@ -294,11 +313,11 @@ object TraeWire {
         effort: String,
         cb: ChannelClient.StreamCallback,
     ) {
-        // 【14.7.2】有 rawModelName 的模型走 raw chat 端点（OFM 3.2.6 routeFor 的 dev 路由也带 rawModel）：
-        // 旧 SOLO 端点 /api/agent/v3/llm_utils_chat 现在会被上游以 403 4011 access_rejected 拒绝。
-        val rawModel = rawModelFor(model)
-        val isRaw = rawModel != null
+        // 【14.8 对齐 OFM 3.2.13】有 rawModelName 且通道在 raw 白名单才走 raw chat 端点；
+        // 其余通道走 SOLO 端点（新请求头身份：3.4.38 / 20261124 / TraeClient/TTNet）。
         val channel = channelFor(model)
+        val rawModel = rawModelFor(model, channel)
+        val isRaw = rawModel != null
         val conn = (URL(AGENT_HOST + if (isRaw) RAW_CHAT_PATH else CHAT_PATH).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = CONNECT_TIMEOUT
@@ -306,44 +325,57 @@ object TraeWire {
             doOutput = true
             setRequestProperty("Content-Type", "application/json")
             setRequestProperty("Accept", "text/event-stream")
-            // ---- 认证三连：上游三处都会读，少一个就是 401 ----
+            // ---- 认证：OFM 3.2.13 traeSOLOHeaders 只发 Authorization + X-Ide-Token ----
             setRequestProperty("Authorization", "Cloud-IDE-JWT $token")
-            setRequestProperty("X-Cloudide-Token", token)
             setRequestProperty("X-Ide-Token", token)
-            if (uid.isNotBlank()) setRequestProperty("X-Uid", uid)
-            // ---- 身份指纹 ----
+            // ---- 客户端身份（OFM 3.2.13：TraeClient/TTNet + 3.4.38/20261124 + Windows/Intel 档案） ----
             setRequestProperty("User-Agent", USER_AGENT)
             setRequestProperty("X-App-Id", APP_ID)
-            setRequestProperty("X-App-Version", "default")
+            setRequestProperty("X-App-Version", if (isRaw) RAW_IDE_VERSION else IDE_VERSION)
+            setRequestProperty("App-Version", if (isRaw) RAW_IDE_VERSION else IDE_VERSION)
+            setRequestProperty("X-App-Version-Code", if (isRaw) RAW_IDE_VERSION_CODE else IDE_VERSION_CODE)
             setRequestProperty("X-Ide-Version", if (isRaw) RAW_IDE_VERSION else IDE_VERSION)
             setRequestProperty("X-Ide-Version-Code", if (isRaw) RAW_IDE_VERSION_CODE else IDE_VERSION_CODE)
-            setRequestProperty("X-App-Version-Code", if (isRaw) RAW_IDE_VERSION_CODE else IDE_VERSION_CODE)
             setRequestProperty("X-Ide-Version-Type", "stable")
-            setRequestProperty("X-Device-Type", "macos")
+            // 3.2.13 新增：客户端打包/桥接/埋点身份头
+            setRequestProperty("Package-Type", PACKAGE_TYPE)
+            setRequestProperty("X-Bridge-Transport", "aha")
+            setRequestProperty("X-Harness", "1")
+            setRequestProperty("X-Agent-Host-Type", "0")
+            setRequestProperty("X-Lgw-Req-Sdk-Type", "3")
+            setRequestProperty("X-Lscbd-Aid", LSCBD_AID)
+            setRequestProperty("X-Lscbd-Platform", LSCBD_PLATFORM)
+            setRequestProperty("X-Device-Cpu", DEVICE_CPU)
+            setRequestProperty("X-Device-Type", DEVICE_TYPE)
             setRequestProperty("X-OS-Version", OS_VERSION)
-            setRequestProperty("X-Device-Brand", "Apple")
+            setRequestProperty("X-Device-Brand", DEVICE_BRAND)
             setRequestProperty("Request-Traffic-Type", "prod")
-            // 【14.7 对齐 OFM 3.2.6 traeSOLOHeaders】客户端身份头。
-            // raw chat 与 SOLO 的差异（OFM traeRawChatHeaders）：
-            //   X-Plugin-Channel: desktop（SOLO 是 icube-ai）、X-App-Function / X-Ide-Function = 通道名、
-            //   X-Request-Id + X-Custom-Trace-Id + X-Flow-Traceparent。
-            setRequestProperty("X-Device-Cpu", "Apple")
             setRequestProperty("X-Plugin-Channel", if (isRaw) "desktop" else "icube-ai")
             setRequestProperty("X-User-Region", "CN")
+            setRequestProperty("X-Request-ID", "req_" + java.util.UUID.randomUUID().toString())
+            setRequestProperty("Referer", CHAT_REFERER)
+            setRequestProperty("Sec-Fetch-Dest", "empty")
+            setRequestProperty("Sec-Fetch-Mode", "cors")
+            setRequestProperty("Sec-Fetch-Site", "cross-site")
+            // 3.2.13 新增：链路追踪头（traeTraceHeaders）
+            run {
+                fun randHex(n: Int): String {
+                    val b = ByteArray(n); java.security.SecureRandom().nextBytes(b)
+                    return b.joinToString("") { "%02x".format(it.toInt() and 0xFF) }
+                }
+                val trace = randHex(16)
+                val span = randHex(8)
+                setRequestProperty("X-Tt-Trace-Id", "00-$trace-$span-01")
+                setRequestProperty("Traceparent", "00-$trace-$span-01")
+                setRequestProperty("X-Custom-Trace-Id", trace)
+                setRequestProperty("X-Flow-Traceparent", "04-$trace-${randHex(8)}-01")
+                setRequestProperty("X-Helios", randHex(16))
+                setRequestProperty("X-Medusa", randHex(16))
+                setRequestProperty("X-Neptune", randHex(16))
+            }
             if (isRaw) {
-                val trace = java.security.SecureRandom().let { r ->
-                    ByteArray(16).also { r.nextBytes(it) }.joinToString("") { "%02x".format(it.toInt() and 0xFF) }
-                }
-                val span = java.security.SecureRandom().let { r ->
-                    ByteArray(8).also { r.nextBytes(it) }.joinToString("") { "%02x".format(it.toInt() and 0xFF) }
-                }
                 setRequestProperty("X-App-Function", channel)
                 setRequestProperty("X-Ide-Function", channel)
-                setRequestProperty("X-Request-Id", java.util.UUID.randomUUID().toString())
-                setRequestProperty("X-Custom-Trace-Id", trace)
-                setRequestProperty("X-Flow-Traceparent", "04-$trace-$span-01")
-            } else {
-                setRequestProperty("X-Request-ID", java.util.UUID.randomUUID().toString())
             }
             // 【13.4 补齐】机器 id 与设备 id。
             //
@@ -565,7 +597,7 @@ object TraeWire {
         4001 -> "TRAE 不接受这个模型（code=4001）：$message。" +
             "通常是「仅可见但不可调用」的模型，或发错了通道，请换列表里的其它模型"
         4008 -> "TRAE 额度已用尽（quota exceeded），换个账号或稍后再试"
-        4011 -> "TRAE 账号被上游身份风控临时拒绝（code=4011）：$message。" +
+        4011 -> "TRAE 请求被上游限流或身份校验拒绝（code=4011）：$message。" +
             "这不是「套餐不含该模型」，也不是凭据失效；请稍后重试或换个账号"
         1005 -> "TRAE 当前套餐不含该模型（code=1005）：$message"
         1001 -> "TRAE 登录已失效（code=1001），请到渠道页续期或重新登录"
